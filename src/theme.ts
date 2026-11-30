@@ -4,8 +4,12 @@ import { alpha, createTheme } from '@mui/material/styles';
 // const PAGE_PADDING_BOTTOM = 20;
 const MAX_SHADOW_HORIZONTAL_GUTTER = 20; // this should be adjusted if customStyles -> interactiveCard boxShadow is updated
 const MAX_SHADOW_VERTICAL_GUTTER = 20; // this should be adjusted if customStyles -> interactiveCard boxShadow is updated
+// Hover is presentation-only. Keep cards steady while the grid is editable,
+// including when the pointer is over its sibling resize handle.
+const cardHoverSelector =
+  '&:hover:not(.draggable-grid-cell[data-draggable-grid-editable="true"] *)';
 const resizeHandleHoverSelector =
-  '.draggable-grid-cell:has(.draggable-grid-resize-handle:hover) &';
+  '.draggable-grid-cell:not([data-draggable-grid-editable="true"]):has(.draggable-grid-resize-handle:hover) &';
 const interactiveCardHoverStyles = {
   transform: 'translateY(var(--draggable-grid-hover-lift-y, -2px))',
   boxShadow:
@@ -47,7 +51,7 @@ theme = createTheme(theme, {
     interactiveCard: {
       border: `1px solid ${theme.palette.grey[200]}`,
       borderRadius: '8px',
-      ':hover': interactiveCardHoverStyles,
+      [cardHoverSelector]: interactiveCardHoverStyles,
       [resizeHandleHoverSelector]: interactiveCardHoverStyles,
       boxShadow: '0 2px 4px #0000000f',
     },

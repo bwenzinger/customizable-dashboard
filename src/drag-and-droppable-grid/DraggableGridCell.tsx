@@ -84,7 +84,9 @@ export function DraggableGridCell(
       data-draggable-grid-dragging={isDragging ? 'true' : undefined}
       data-draggable-grid-resizing={isResizing ? 'true' : undefined}
       sx={{
-        '--draggable-grid-hover-lift-y': isResizing ? '0px' : '-2px',
+        // The handle and edit ring share this offset with the card. Editing
+        // disables hover lift for all three without changing layout animations.
+        '--draggable-grid-hover-lift-y': canEdit || isResizing ? '0px' : '-2px',
         '--draggable-grid-edit-border-color': editBorderColor,
         position: 'relative',
         zIndex: isDragging ? 2 : 1,
